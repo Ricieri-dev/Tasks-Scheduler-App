@@ -1,0 +1,156 @@
+
+{
+  "version": 1,
+  "passages": [
+    {
+      "id": 1,
+      "book": "MAT",
+      "chapter": 4,
+      "startVerse": 1,
+      "endVerse": 11,
+      "reference": "Matthew 4:1-11",
+      "themes": ["temptation"],
+      "context": "Jesus is tempted in the wilderness and remains faithful to the Father."
+    },
+    {
+      "id": 2,
+      "book": "1CO",
+      "chapter": 10,
+      "startVerse": 12,
+      "endVerse": 13,
+      "reference": "1 Corinthians 10:12-13",
+      "themes": ["temptation", "dependence"],
+      "context": "God is faithful in the midst of temptation."
+    },
+    {
+      "id": 3,
+      "book": "ROM",
+      "chapter": 8,
+      "startVerse": 1,
+      "endVerse": 4,
+      "reference": "Romans 8:1-4",
+      "themes": ["grace", "gospel"],
+      "context": "There is no condemnation for those who are in Christ Jesus."
+    },
+    {
+      "id": 4,
+      "book": "EPH",
+      "chapter": 2,
+      "startVerse": 1,
+      "endVerse": 10,
+      "reference": "Ephesians 2:1-10",
+      "themes": ["grace", "salvation"],
+      "context": "Salvation is a gift of God's grace, not a human achievement."
+    },
+    {
+      "id": 5,
+      "book": "ROM",
+      "chapter": 8,
+      "startVerse": 31,
+      "endVerse": 39,
+      "reference": "Romans 8:31-39",
+      "themes": ["love", "hope"],
+      "context": "Nothing can separate those who belong to Christ from God's love."
+    },
+    {
+      "id": 6,
+      "book": "JHN",
+      "chapter": 3,
+      "startVerse": 16,
+      "endVerse": 21,
+      "reference": "John 3:16-21",
+      "themes": ["love", "gospel"],
+      "context": "God's love is revealed through the sending of His Son."
+    },
+    {
+      "id": 7,
+      "book": "MRK",
+      "chapter": 1,
+      "startVerse": 14,
+      "endVerse": 15,
+      "reference": "Mark 1:14-15",
+      "themes": ["gospel", "repentance"],
+      "context": "Jesus announces the Kingdom of God and calls people to repentance and faith."
+    },
+    {
+      "id": 8,
+      "book": "MAT",
+      "chapter": 6,
+      "startVerse": 25,
+      "endVerse": 34,
+      "reference": "Matthew 6:25-34",
+      "themes": ["anxiety", "trust"],
+      "context": "Jesus teaches about worry, God's providence, and seeking His Kingdom first."
+    },
+    {
+      "id": 9,
+      "book": "PHP",
+      "chapter": 4,
+      "startVerse": 4,
+      "endVerse": 9,
+      "reference": "Philippians 4:4-9",
+      "themes": ["anxiety", "prayer", "peace"],
+      "context": "Paul teaches about prayer, thanksgiving, and the peace of God."
+    },
+    {
+      "id": 10,
+      "book": "JHN",
+      "chapter": 15,
+      "startVerse": 1,
+      "endVerse": 8,
+      "reference": "John 15:1-8",
+      "themes": ["dependence", "faith"],
+      "context": "Jesus teaches that His disciples depend on Him to bear fruit."
+    },
+    {
+      "id": 11,
+      "book": "PHP",
+      "chapter": 2,
+      "startVerse": 12,
+      "endVerse": 13,
+      "reference": "Philippians 2:12-13",
+      "themes": ["dependence", "discipline"],
+      "context": "God works in believers both to will and to act according to His purpose."
+    },
+    {
+      "id": 12,
+      "book": "2CO",
+      "chapter": 12,
+      "startVerse": 7,
+      "endVerse": 10,
+      "reference": "2 Corinthians 12:7-10",
+      "themes": ["grace", "weakness", "dependence"],
+      "context": "Christ's power is made perfect in weakness."
+    },
+    {
+      "id": 13,
+      "book": "PSA",
+      "chapter": 90,
+      "startVerse": 1,
+      "endVerse": 12,
+      "reference": "Psalm 90:1-12",
+      "themes": ["mortality", "wisdom", "eternity"],
+      "context": "The eternal nature of God is contrasted with the brevity of human life."
+    },
+    {
+      "id": 14,
+      "book": "2CO",
+      "chapter": 4,
+      "startVerse": 16,
+      "endVerse": 18,
+      "reference": "2 Corinthians 4:16-18",
+      "themes": ["eternity", "hope", "perseverance"],
+      "context": "Present affliction is contrasted with eternal glory."
+    },
+    {
+      "id": 15,
+      "book": "REV",
+      "chapter": 21,
+      "startVerse": 1,
+      "endVerse": 5,
+      "reference": "Revelation 21:1-5",
+      "themes": ["eternity", "hope"],
+      "context": "The Christian hope of a new heaven and earth, where death will be no more."
+    }
+  ]
+}
