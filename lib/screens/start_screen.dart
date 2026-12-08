@@ -4,6 +4,7 @@ import 'package:task_schedule/screens/tasks_screen.dart';
 import 'package:task_schedule/widgets/daily_word_widget.dart';
 import 'package:task_schedule/widgets/tasks_widget.dart';
 import 'package:task_schedule/widgets/concluded_tasks_widget.dart';
+import 'package:task_schedule/screens/task_form_screen.dart';
 
 
 class TelaInicial extends StatefulWidget {
@@ -63,9 +64,13 @@ class _TelaInicialState extends State<TelaInicial> {
         foregroundColor: Colors.black,
         shape: CircleBorder(),
         onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Função de adicionar tarefa ainda não implementada.')),
-          );
+          // ScaffoldMessenger.of(context).showSnackBar(
+          //   const SnackBar(content: Text('Função de adicionar tarefa ainda não implementada.')),
+          // );
+          Navigator.push(context, MaterialPageRoute(
+                  builder: (context) => TaskFormScreen()
+                )
+                  );
         },
         tooltip: 'Add Task',
         child: const Icon(Icons.add),

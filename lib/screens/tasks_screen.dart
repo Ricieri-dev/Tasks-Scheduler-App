@@ -20,13 +20,13 @@ class _TasksScreenState extends State<TasksScreen> {
   bool _loading = true; //carregando true, enquanto o setstate não mudar para false carregando é true
 
   @override
-  void initState(){
+  void initState(){ //carrega estado da tela
     super.initState();
      
-     _load();
+     _loadData();
   }
 
-  Future<void> _load() async{
+  Future<void> _loadData() async{
     try{
     final list = await _repo.listAll();
     if(!mounted)return; //chamar seState numa tela já fechada da erro
