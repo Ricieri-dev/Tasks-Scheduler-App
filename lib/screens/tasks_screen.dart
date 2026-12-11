@@ -34,17 +34,24 @@ class _TasksScreenState extends State<TasksScreen> {
       _task = list;
       _loading = false;
     });
-    }catch(e){}
+    }catch(e){
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Erro: $e")));
+      setState(() => _loading = false);
+      return;
+    }
     
   }
 
   Widget _body(){
     if(_loading){
-      return CircularProgressIndicator();
+    
+      return Center(child:CircularProgressIndicator());
     }
 
     if(_task.isEmpty){
-      return const Text("No tasks found !");
+      
+      return const Center(child:Text("No tasks found !"));
     }
 
     return ListView.builder(
