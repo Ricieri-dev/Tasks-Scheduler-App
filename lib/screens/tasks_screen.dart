@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:task_schedule/model/task_model.dart';
 import 'package:task_schedule/repository/tasks_repository.dart';
+import 'package:task_schedule/screens/task_form_screen.dart';
 
 class TasksScreen extends StatefulWidget {
   const TasksScreen({super.key});
@@ -8,8 +9,6 @@ class TasksScreen extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _TasksScreenState();
 
-
-  
 }
 
 
@@ -62,12 +61,22 @@ class _TasksScreenState extends State<TasksScreen> {
         return ListTile(
           title: Text(t.name),
           subtitle: Text(t.status),
-
+          onTap: ()=> _openForm(t),
           
         );
 
       });
+      
 
+  }
+
+  Future<void> _openForm([Task? task])async{
+    final saved = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => TaskFormScreen(task: task,))
+    );
+    if (saved == true) {_loadData();
+    }
   }
 
   @override
@@ -78,6 +87,16 @@ class _TasksScreenState extends State<TasksScreen> {
         title: Text("Tasks",style: TextStyle(fontWeight: FontWeight.bold,))
       ),
       body: _body(),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: const Color.fromARGB(255, 221, 211, 211),
+        foregroundColor: Colors.black,
+        shape: CircleBorder(),
+        onPressed: () async {
+          _openForm();
+        },
+        tooltip: 'Add Task',
+        child: const Icon(Icons.add),
+      ),
 
     );
     
