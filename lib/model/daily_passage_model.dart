@@ -1,4 +1,4 @@
-class DailyPassage{
+class DailyPassage {
   final int id;
   final String book;
   final int chapter;
@@ -16,22 +16,19 @@ class DailyPassage{
     required this.endVerse,
     required this.reference,
     required this.themes,
-    required this.context
+    required this.context,
   });
 
-  factory DailyPassage.fromMap(Map<String,dynamic> map){
+  factory DailyPassage.fromMap(Map<String, dynamic> map) {
     return DailyPassage(
       id: map['id'],
-      book: map ['book'],
-      chapter: map['chapter'], 
+      book: map['book'],
+      chapter: map['chapter'],
       startVerse: map['startVerse'],
-      endVerse: map['endVerse'], 
-      reference:map['reference'], 
+      endVerse: map['endVerse'],
+      reference: map['reference'],
       themes: List<String>.from(map['themes']),
-       context: map['context'],
-      );
-
+      context: map['context'],
+    );
   }
-
-
 }

@@ -17,19 +17,19 @@ class ConcludedTasksWidget extends StatelessWidget {
             children: [
               const Text(
                 'Concluded Tasks',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               const SizedBox(height: 8),
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: 3, // Replace with the actual number of concluded tasks
+                itemCount:
+                    3, // Replace with the actual number of concluded tasks
                 itemBuilder: (context, index) {
                   return ListTile(
-                    title: Text('Concluded Task ${index + 1}'), // Replace with the actual concluded task title
+                    title: Text(
+                      'Concluded Task ${index + 1}',
+                    ), // Replace with the actual concluded task title
                     trailing: IconButton(
                       icon: const Icon(Icons.delete),
                       onPressed: () {

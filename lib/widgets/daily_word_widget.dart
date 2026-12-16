@@ -66,10 +66,7 @@ class _VersiculoWidgetState extends State<VersiculoWidget> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    word.bible.verse,
-                    style: const TextStyle(fontSize: 15),
-                  ),
+                  Text(word.bible.verse, style: const TextStyle(fontSize: 15)),
                 ],
               ),
             ),
