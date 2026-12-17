@@ -64,6 +64,7 @@ class _TasksScreenState extends State<TasksScreen> {
           ),
           direction: DismissDirection.endToStart,
           onDismissed: (direction) => _deleteTask(t),
+          confirmDismiss: (direction) => _confirmDelete(t),
           child: ListTile(
             title: Text(
               t.name,
@@ -126,6 +127,30 @@ class _TasksScreenState extends State<TasksScreen> {
           .showSnackBar(SnackBar(content: Text("Erro: $e")));
       _loadData();
     }
+  }
+
+  Future<bool?> _confirmDelete(Task t) async {
+    final delete = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Confirm delete'),
+        content: Text(
+          "Task ${t.name} will be deleted. Are you sure to delete it ? This action cannot be undone !",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text("Cancel"),
+          ),
+
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text("Delete", style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+    return delete;
   }
 
   @override
