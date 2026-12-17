@@ -54,16 +54,36 @@ class _TasksScreenState extends State<TasksScreen> {
       itemBuilder: (context, index) {
         final t = _task[index];
 
-        return ListTile(
-          title: Text(t.name),
-          subtitle: Text(t.status),
-          onTap: () => _openForm(t),
-          trailing: Checkbox(
-            value: t.status == 'done',
-            onChanged: (_) {
-              _toggleDone(t);
-            },
-          )
+        return Dismissible(
+          key: ValueKey(t.id),
+          background: Container(
+            color: Colors.red,
+            alignment: Alignment.centerRight,
+            padding: const EdgeInsets.only(right: 16),
+            child: const Icon(Icons.delete, color: Colors.white),
+          ),
+          direction: DismissDirection.endToStart,
+          onDismissed: (direction) => _deleteTask(t),
+          child: ListTile(
+            title: Text(
+              t.name,
+              style: TextStyle(
+                decoration: t.status == 'pending'
+                    ? TextDecoration.none
+                    : TextDecoration.lineThrough,
+                fontWeight: FontWeight.bold,
+                color: t.status == 'pending' ? Colors.black : Colors.grey,
+              ),
+            ),
+            subtitle: Text(t.status),
+            onTap: () => _openForm(t),
+            trailing: Checkbox(
+              value: t.status == 'done',
+              onChanged: (_) {
+                _toggleDone(t);
+              },
+            ),
+          ),
         );
       },
     );
@@ -78,17 +98,34 @@ class _TasksScreenState extends State<TasksScreen> {
       _loadData();
     }
   }
+
   Future<void> _toggleDone(Task t) async {
     //se o estados da task for pending muda para done, e vice e versa
-    final updated =  t.copyWith(status: t.status == 'pending' ? 'done':'pending');
-    try{
+    final updated = t.copyWith(
+      status: t.status == 'pending' ? 'done' : 'pending',
+    );
+    try {
       await _repo.update(updated);
-    }catch(e){
-      if(!mounted)return;
+    } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text("Erro: $e")));
     }
     _loadData();
+  }
+
+  Future<void> _deleteTask(Task t) async {
+    setState(() {
+      _task.remove(t);
+    });
+    try {
+      await _repo.delete(t.id!);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Erro: $e")));
+      _loadData();
+    }
   }
 
   @override
