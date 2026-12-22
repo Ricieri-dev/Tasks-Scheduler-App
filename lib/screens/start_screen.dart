@@ -105,11 +105,11 @@ class _TelaInicialState extends State<TelaInicial> {
         shape: CircleBorder(),
         onPressed: () async {
           final saved = await
-          Navigator.push(
+          Navigator.push<bool>(
             context,
             MaterialPageRoute(builder: (context) => TaskFormScreen()),
           );
-          if(saved) _loadData();
+          if(saved == true ) _loadData();
         },
         tooltip: 'Add Task',
         child: const Icon(Icons.add),
