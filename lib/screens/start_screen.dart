@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:task_schedule/model/task_model.dart';
+import 'package:task_schedule/repository/tasks_repository.dart';
 import 'package:task_schedule/screens/tasks_screen.dart';
 import 'package:task_schedule/widgets/daily_word_widget.dart';
 import 'package:task_schedule/widgets/tasks_widget.dart';
@@ -13,8 +15,42 @@ class TelaInicial extends StatefulWidget {
 }
 
 class _TelaInicialState extends State<TelaInicial> {
+  final _repo = TasksRepository();
+  List<Task> _tasks = [];
+
+  @override
+  void initState() {
+    //carrega estado da tela
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    try {
+      final list = await _repo.listAll();
+      if (!mounted) return; //chamar seState numa tela já fechada da erro
+      setState(() {
+        _tasks = list;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Erro: $e")));
+      return;
+    }
+  }
+
+  bool _isToday(DateTime d) {
+    final now = DateTime.now();
+    return d.day == now.day && d.month == now.month && d.year == now.year;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final pending = _tasks
+        .where((t) => t.status == 'pending' && _isToday(t.date))
+        .toList();
+    final concluded = _tasks.where((t) => t.status == 'done').toList();
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -52,9 +88,13 @@ class _TelaInicialState extends State<TelaInicial> {
           ],
         ),
       ),
-      body: const SingleChildScrollView(
+      body: SingleChildScrollView(
         child: Column(
-          children: [VersiculoWidget(), TasksWidget(), ConcludedTasksWidget()],
+          children: [
+            const VersiculoWidget(),
+            TasksWidget(tasks: pending),
+            ConcludedTasksWidget(tasks: concluded),
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton(

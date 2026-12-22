@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:task_schedule/model/task_model.dart';
 
 class ConcludedTasksWidget extends StatelessWidget {
-  const ConcludedTasksWidget({super.key});
+  final List<Task> tasks;
+  const ConcludedTasksWidget({super.key, required this.tasks});
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +25,10 @@ class ConcludedTasksWidget extends StatelessWidget {
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount:
-                    3, // Replace with the actual number of concluded tasks
+                itemCount: tasks.length,
                 itemBuilder: (context, index) {
                   return ListTile(
-                    title: Text(
-                      'Concluded Task ${index + 1}',
-                    ), // Replace with the actual concluded task title
+                    title: Text(tasks[index].name),
                     trailing: IconButton(
                       icon: const Icon(Icons.delete),
                       onPressed: () {

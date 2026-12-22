@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:task_schedule/model/task_model.dart';
 
-class TasksWidget extends StatefulWidget {
-  const TasksWidget({super.key});
+class TasksWidget extends StatelessWidget {
+  final List<Task> tasks;
+  const TasksWidget({super.key, required this.tasks});
 
-  @override
-  State<TasksWidget> createState() => _TasksWidgetState();
-}
-
-class _TasksWidgetState extends State<TasksWidget> {
-  final tasks = ['Task 1', 'Task 2', 'Task 3'];
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -31,13 +27,10 @@ class _TasksWidgetState extends State<TasksWidget> {
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount:
-                    tasks.length, // Replace with the actual number of tasks
+                itemCount: tasks.length,
                 itemBuilder: (context, index) {
                   return ListTile(
-                    title: Text(
-                      tasks[index],
-                    ), // Replace with the actual task title
+                    title: Text(tasks[index].name),
                     trailing: IconButton(
                       icon: const Icon(Icons.check),
                       onPressed: () {
