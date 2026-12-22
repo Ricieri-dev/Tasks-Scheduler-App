@@ -76,13 +76,15 @@ class _TelaInicialState extends State<TelaInicial> {
             ),
             ListTile(
               title: Text('Tasks'),
-              onTap: () => {
-                Navigator.pop(context), //close menu
-
-                Navigator.push(
+              onTap: () async {
+                Navigator.pop(context);
+                //close menu
+                await Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => TasksScreen()),
-                ),
+                  MaterialPageRoute(builder: (context) => TasksScreen())
+                );
+                _loadData();
+                
               },
             ),
           ],
@@ -101,14 +103,13 @@ class _TelaInicialState extends State<TelaInicial> {
         backgroundColor: const Color.fromARGB(255, 221, 211, 211),
         foregroundColor: Colors.black,
         shape: CircleBorder(),
-        onPressed: () {
-          // ScaffoldMessenger.of(context).showSnackBar(
-          //   const SnackBar(content: Text('Função de adicionar tarefa ainda não implementada.')),
-          // );
+        onPressed: () async {
+          final saved = await
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => TaskFormScreen()),
           );
+          if(saved) _loadData();
         },
         tooltip: 'Add Task',
         child: const Icon(Icons.add),
