@@ -3,7 +3,8 @@ import 'package:task_schedule/model/task_model.dart';
 
 class TasksWidget extends StatelessWidget {
   final List<Task> tasks;
-  const TasksWidget({super.key, required this.tasks});
+  final void Function(Task) onToggle;
+  const TasksWidget({super.key, required this.tasks, required this.onToggle});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +35,7 @@ class TasksWidget extends StatelessWidget {
                     trailing: IconButton(
                       icon: const Icon(Icons.check),
                       onPressed: () {
-                        // Handle task completion logic here
+                        onToggle(tasks[index]);
                       },
                     ),
                   );

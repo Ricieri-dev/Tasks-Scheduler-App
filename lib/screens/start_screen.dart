@@ -44,6 +44,20 @@ class _TelaInicialState extends State<TelaInicial> {
     final now = DateTime.now();
     return d.day == now.day && d.month == now.month && d.year == now.year;
   }
+  Future<void> _toggleDone(Task t) async {
+    //se o estados da task for pending muda para done, e vice e versa
+    final updated = t.copyWith(
+      status: t.status == 'pending' ? 'done' : 'pending',
+    );
+    try {
+      await _repo.update(updated);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Erro: $e")));
+    }
+    _loadData();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,10 +95,9 @@ class _TelaInicialState extends State<TelaInicial> {
                 //close menu
                 await Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => TasksScreen())
+                  MaterialPageRoute(builder: (context) => TasksScreen()),
                 );
                 _loadData();
-                
               },
             ),
           ],
@@ -94,7 +107,7 @@ class _TelaInicialState extends State<TelaInicial> {
         child: Column(
           children: [
             const VersiculoWidget(),
-            TasksWidget(tasks: pending),
+            TasksWidget(tasks: pending, onToggle: _toggleDone,),
             ConcludedTasksWidget(tasks: concluded),
           ],
         ),
@@ -104,12 +117,11 @@ class _TelaInicialState extends State<TelaInicial> {
         foregroundColor: Colors.black,
         shape: CircleBorder(),
         onPressed: () async {
-          final saved = await
-          Navigator.push<bool>(
+          final saved = await Navigator.push<bool>(
             context,
             MaterialPageRoute(builder: (context) => TaskFormScreen()),
           );
-          if(saved == true ) _loadData();
+          if (saved == true) _loadData();
         },
         tooltip: 'Add Task',
         child: const Icon(Icons.add),
