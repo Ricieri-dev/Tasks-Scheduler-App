@@ -44,6 +44,7 @@ class _TelaInicialState extends State<TelaInicial> {
     final now = DateTime.now();
     return d.day == now.day && d.month == now.month && d.year == now.year;
   }
+
   Future<void> _toggleDone(Task t) async {
     //se o estados da task for pending muda para done, e vice e versa
     final updated = t.copyWith(
@@ -57,6 +58,42 @@ class _TelaInicialState extends State<TelaInicial> {
           .showSnackBar(SnackBar(content: Text("Erro: $e")));
     }
     _loadData();
+  }
+  Future<void> _onDelete(Task t)async{
+    final confirmed = await _confirmDelete(t);
+    if (confirmed != true) return;
+    try{
+      await _repo.delete(t.id!);
+    }catch(e){
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Erro: $e")));
+    }
+    _loadData();
+  }
+
+   Future<bool?> _confirmDelete(Task t) async {
+    final delete = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Confirm delete'),
+        content: Text(
+          "Task ${t.name} will be deleted. Are you sure to delete it ? This action cannot be undone !",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text("Cancel"),
+          ),
+
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text("Delete", style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+    return delete;
   }
 
   @override
@@ -107,8 +144,8 @@ class _TelaInicialState extends State<TelaInicial> {
         child: Column(
           children: [
             const VersiculoWidget(),
-            TasksWidget(tasks: pending, onToggle: _toggleDone,),
-            ConcludedTasksWidget(tasks: concluded),
+            TasksWidget(tasks: pending, onToggle: _toggleDone),
+            ConcludedTasksWidget(tasks: concluded, onDelete: _onDelete,),
           ],
         ),
       ),

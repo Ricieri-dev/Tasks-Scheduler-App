@@ -4,6 +4,7 @@ import 'package:task_schedule/model/task_model.dart';
 class TasksWidget extends StatelessWidget {
   final List<Task> tasks;
   final void Function(Task) onToggle;
+  
   const TasksWidget({super.key, required this.tasks, required this.onToggle});
 
   @override

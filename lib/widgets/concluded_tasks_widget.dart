@@ -3,7 +3,8 @@ import 'package:task_schedule/model/task_model.dart';
 
 class ConcludedTasksWidget extends StatelessWidget {
   final List<Task> tasks;
-  const ConcludedTasksWidget({super.key, required this.tasks});
+  final void Function(Task) onDelete;
+  const ConcludedTasksWidget({super.key, required this.tasks, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +33,9 @@ class ConcludedTasksWidget extends StatelessWidget {
                     trailing: IconButton(
                       icon: const Icon(Icons.delete),
                       onPressed: () {
-                        // Handle task deletion logic here
+                        
+                        onDelete(tasks[index]);
+
                       },
                     ),
                   );
